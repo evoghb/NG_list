@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5f0">
+<title>Общий список покупок</title>
+<style>
+  :root { color-scheme: light; --ink:#252821; --muted:#777b70; --line:#e8e5dc; --accent:#55765b; --paper:#fffefa; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px 16px 48px; background:#f7f5f0; color:var(--ink);
+         font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+  main { max-width:680px; margin:0 auto; }
+  header { margin:8px 0 22px; }
+  h1 { margin:0 0 8px; font-size:clamp(26px,6vw,34px); letter-spacing:-.7px; }
+  .intro { margin:0; color:var(--muted); }
+  .note { margin-top:10px; font-size:14px; color:#62675d; }
+  .progress-wrap { position:sticky; top:0; z-index:2; margin:18px 0; padding:12px 14px;
+    background:rgba(247,245,240,.95); backdrop-filter:blur(8px); border:1px solid var(--line); border-radius:14px; }
+  .progress-line { display:flex; justify-content:space-between; gap:12px; margin-bottom:8px; font-size:14px; }
+  #progressText { font-weight:650; }
+  .track { height:7px; overflow:hidden; background:#e6e5dc; border-radius:99px; }
+  #bar { height:100%; width:0; background:var(--accent); border-radius:99px; transition:width .18s; }
+  section { margin:18px 0; padding:16px 16px 8px; background:var(--paper); border:1px solid var(--line); border-radius:16px; }
+  h2 { margin:0 0 10px; font-size:18px; }
+  .item { display:flex; align-items:flex-start; gap:12px; padding:11px 2px; border-top:1px solid #f0eee8; cursor:pointer; }
+  .item:first-of-type { border-top:0; }
+  input[type=checkbox] { appearance:none; flex:0 0 22px; width:22px; height:22px; margin:1px 0 0;
+    border:1.7px solid #a8aa9f; border-radius:7px; background:white; cursor:pointer; }
+  input[type=checkbox]:checked { background:var(--accent); border-color:var(--accent); }
+  input[type=checkbox]:checked::after { content:""; display:block; width:6px; height:11px; margin:2px 6px;
+    border:solid white; border-width:0 2px 2px 0; transform:rotate(45deg); }
+  .item span { flex:1; }
+  .item.done span { color:#92958c; text-decoration:line-through; }
+  .actions { display:flex; justify-content:flex-end; margin:18px 2px 0; }
+  button { padding:10px 14px; border:1px solid #d8d6cc; border-radius:10px; background:#fffefa;
+    color:#42473f; font:inherit; font-size:14px; cursor:pointer; }
+  button:active { transform:translateY(1px); }
+  footer { margin-top:20px; color:var(--muted); font-size:12px; text-align:center; }
+  @media (min-width:600px) { body { padding-top:36px; } section { padding:18px 20px 9px; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Общий список покупок</h1>
+    <p class="intro">Отмечай продукты, которые уже купил.</p>
+    <p class="note">Форель и рёбра уже куплены и в список не входят. Цыплёнок и фарш в это меню не включены.</p>
+  </header>
+
+  <div class="progress-wrap" aria-live="polite">
+    <div class="progress-line"><span id="progressText">Куплено: 0 из 23</span><span id="percent">0%</span></div>
+    <div class="track"><div id="bar"></div></div>
+  </div>
+
+  <section>
+    <h2>Купить</h2>
+    <label class="item"><input type="checkbox" data-id="0"><span>Говяжий язык — 1 шт., примерно 1–1,3 кг</span></label>
+    <label class="item"><input type="checkbox" data-id="1"><span>Филе сельди — 250–300 г</span></label>
+    <label class="item"><input type="checkbox" data-id="2"><span>Варёная колбаса для оливье — 250 г</span></label>
+  </section>
+
+  <section>
+    <h2>Овощи и зелень</h2>
+    <label class="item"><input type="checkbox" data-id="3"><span>Картофель обычный — около 1 кг</span></label>
+    <label class="item"><input type="checkbox" data-id="4"><span>Картофель бэби — 700–800 г</span></label>
+    <label class="item"><input type="checkbox" data-id="5"><span>Морковь — 2 шт.; свёкла — 2 средние</span></label>
+    <label class="item"><input type="checkbox" data-id="6"><span>Лук — 2 шт.; чеснок — 1–2 головки</span></label>
+    <label class="item"><input type="checkbox" data-id="7"><span>Лимоны — 2 шт.; апельсин — 1 шт. для подачи</span></label>
+    <label class="item"><input type="checkbox" data-id="8"><span>Свежие огурцы — 1–2 шт. для украшения</span></label>
+    <label class="item"><input type="checkbox" data-id="9"><span>Укроп — 2 пучка; петрушка — 1 пучок</span></label>
+    <label class="item"><input type="checkbox" data-id="10"><span>Розмарин — 2–3 веточки</span></label>
+  </section>
+
+  <section>
+    <h2>Молочное и яйца</h2>
+    <label class="item"><input type="checkbox" data-id="11"><span>Яйца — 6 шт. (4 для оливье и 2 для шубы)</span></label>
+    <label class="item"><input type="checkbox" data-id="12"><span>Сливочный сыр — 100 г; сметана — около 100 г</span></label>
+    <label class="item"><input type="checkbox" data-id="13"><span>Сливочное масло — около 100 г</span></label>
+    <label class="item"><input type="checkbox" data-id="14"><span>Майонез — 250–300 г</span></label>
+  </section>
+
+  <section>
+    <h2>Орехи и украшения</h2>
+    <label class="item"><input type="checkbox" data-id="15"><span>Очищенные фисташки — 30 г</span></label>
+    <label class="item"><input type="checkbox" data-id="16"><span>Гранат — 1 шт.</span></label>
+    <label class="item"><input type="checkbox" data-id="17"><span>Каперсы — небольшая баночка (по желанию)</span></label>
+  </section>
+
+  <section>
+    <h2>Соусы, специи и бакалея</h2>
+    <label class="item"><input type="checkbox" data-id="18"><span>Мёд — 2 ст. л.; дижонская горчица — 1 небольшая баночка</span></label>
+    <label class="item"><input type="checkbox" data-id="19"><span>Соевый соус — 3 ст. л.; готовый хрен — 1 небольшая баночка</span></label>
+    <label class="item"><input type="checkbox" data-id="20"><span>Сахар — 15 г для засолки форели</span></label>
+    <label class="item"><input type="checkbox" data-id="21"><span>Соль; чёрный перец горошком и молотый; паприка — 1 ч. л.</span></label>
+    <label class="item"><input type="checkbox" data-id="22"><span>Лавровый лист; растительное или оливковое масло</span></label>
+  </section>
+
+  <div class="actions"><button type="button" id="reset">Сбросить все отметки</button></div>
+  <footer>Отметки сохраняются автоматически в этом браузере на этом устройстве.</footer>
+</main>
+<script>
+(() => {
+  const KEY = "shopping-list-dec-2026-v1";
+  const boxes = [...document.querySelectorAll('input[type="checkbox"]')];
+  const progressText = document.getElementById("progressText");
+  const percent = document.getElementById("percent");
+  const bar = document.getElementById("bar");
+
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (_) { saved = {}; }
+
+  function update() {
+    const count = boxes.filter(box => box.checked).length;
+    const total = boxes.length;
+    const pct = Math.round(count / total * 100);
+    progressText.textContent = `Куплено: ${count} из ${total}`;
+    percent.textContent = `${pct}%`;
+    bar.style.width = `${pct}%`;
+    boxes.forEach(box => box.closest(".item").classList.toggle("done", box.checked));
+  }
+  boxes.forEach(box => {
+    box.checked = Boolean(saved[box.dataset.id]);
+    box.addEventListener("change", () => {
+      const state = {};
+      boxes.forEach(item => { state[item.dataset.id] = item.checked; });
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {}
+      update();
+    });
+  });
+  document.getElementById("reset").addEventListener("click", () => {
+    boxes.forEach(box => { box.checked = false; });
+    try { localStorage.removeItem(KEY); } catch (_) {}
+    update();
+  });
+  update();
+})();
+</script>
+</body>
+</html>
